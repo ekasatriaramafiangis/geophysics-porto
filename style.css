@@ -110,6 +110,16 @@ footer p { margin: 0; }
 /* Hero with photo */
 .page-head { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
 .hero-photo { width: 100%; max-width: 380px; justify-self: center; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: 10px 10px 0 var(--accent); }
-.figures.four { grid-template-columns: 1fr 1fr; align-items: start; }
+.figures.four { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.figures.four figure { flex: 0 0 auto; width: min-content; }
+.figures.four img { width: auto; max-width: none; height: 150px; }
 @media (max-width: 760px) { .page-head { grid-template-columns: 1fr; gap: 28px; padding-top: 40px; } }
-@media (max-width: 600px) { .figures.four { grid-template-columns: 1fr; } .tools { grid-template-columns: repeat(4, 56px); } }
+@media (max-width: 600px) { .tools { grid-template-columns: repeat(4, 56px); } }
+
+/* About banner with background photo */
+.about-banner { background: linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.62) 55%, rgba(0,0,0,.35) 100%), url("images/hero-crater.jpg") center 40% / cover no-repeat; border-bottom: 1px solid var(--line); scroll-margin-top: 72px; }
+.about-inner { max-width: 1040px; margin: 0 auto; padding: 80px 20px; display: grid; grid-template-columns: 1fr 230px; gap: 48px; align-items: center; }
+.about-text h1 { font-size: clamp(3rem, 7vw, 5rem); }
+.about-text .lead { color: var(--ink); font-size: 1.08rem; max-width: 60ch; margin: 0 0 1em; }
+.about-banner .hero-photo { max-width: 230px; justify-self: end; }
+@media (max-width: 760px) { .about-inner { grid-template-columns: 1fr; gap: 28px; padding: 48px 20px; } .about-banner .hero-photo { justify-self: start; max-width: 190px; } }
